@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio &amp; Mercado</title>
+  <link rel="stylesheet" href="css/cardapio.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <h1>Cardápio &amp; Mercado</h1>
+          <p class="subtitle">Planeje a semana e gere a lista por corredor</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-new-meal" class="btn btn-primary" type="button">Novo prato</button>
+        <button id="btn-copy-whatsapp" class="btn" type="button">Copiar para WhatsApp</button>
+        <button id="btn-print" class="btn" type="button">Imprimir lista</button>
+        <button id="btn-clear-week" class="btn btn-danger" type="button">Limpar semana</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel no-print" aria-label="Grade semanal">
+        <div class="section-head">
+          <h2>Cardápio da semana</h2>
+          <span class="hint-inline">Escolha almoço e jantar para cada dia</span>
+        </div>
+        <div class="table-wrap">
+          <table class="week-table">
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Almoço</th>
+                <th>Jantar</th>
+              </tr>
+            </thead>
+            <tbody id="week-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="section-head">
+          <h2>Catálogo de pratos</h2>
+          <span class="hint-inline" id="catalog-count">12 pratos</span>
+        </div>
+        <div class="catalog-grid" id="catalog-list"></div>
+      </section>
+
+      <aside class="panel list-panel" aria-label="Lista de compras">
+        <div class="section-head">
+          <h2>Lista de mercado</h2>
+          <span class="hint-inline" id="list-summary">0 itens</span>
+        </div>
+
+        <form id="form-extra-item" class="extra-form no-print">
+          <input id="extra-name" type="text" placeholder="Item avulso (ex.: café)" required maxlength="80">
+          <input id="extra-qty" type="number" step="0.1" min="0.1" value="1" aria-label="Quantidade">
+          <select id="extra-unit" aria-label="Unidade">
+            <option value="un">un</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="L">L</option>
+            <option value="pct">pct</option>
+          </select>
+          <select id="extra-aisle" aria-label="Corredor">
+            <option value="Hortifruti">Hortifruti</option>
+            <option value="Açougue">Açougue</option>
+            <option value="Laticínios">Laticínios</option>
+            <option value="Mercearia">Mercearia</option>
+            <option value="Padaria">Padaria</option>
+            <option value="Limpeza">Limpeza</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Adicionar</button>
+        </form>
+
+        <div id="shopping-list" class="shopping-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="dialog-meal" class="modal no-print">
+    <form id="form-meal" method="dialog">
+      <h3 id="meal-modal-title">Novo prato</h3>
+      <input id="meal-id" type="hidden">
+      <label>
+        Nome do prato
+        <input id="meal-name" type="text" required maxlength="80" placeholder="Ex.: Escondidinho de frango">
+      </label>
+      <label>
+        Ingredientes (um por linha: quantidade unidade nome | corredor)
+        <textarea id="meal-ingredients" rows="6" required placeholder="300 g frango | Açougue&#10;500 g batata | Hortifruti&#10;100 g queijo | Laticínios"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button id="cancel-meal" class="btn" type="button">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Salvar prato</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/aggregator.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
